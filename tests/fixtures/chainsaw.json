@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Synthetic service registration",
+    "level": "medium",
+    "timestamp": "2026-12-13T07:05:01Z",
+    "document": {
+      "kind": "evtx",
+      "data": {
+        "Event": {
+          "System": {
+            "Computer": "LAB-WIN-01",
+            "EventID": 7045
+          },
+          "EventData": {
+            "ServiceName": "LAB Service"
+          }
+        }
+      }
+    },
+    "tags": [
+      "attack.t1543.003"
+    ]
+  }
+]

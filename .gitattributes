@@ -1,0 +1,9 @@
+* text=auto
+# Package assets and fixtures are read as UTF-8 with LF in the test suite.
+src/dfir_report/** text eol=lf
+tests/fixtures/** text eol=lf
+README.md text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.zip binary
+*.evtx binary

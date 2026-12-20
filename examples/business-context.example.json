@@ -1,0 +1,8 @@
+{
+  "machine_label": "Fictional Dispatch Workstation 04",
+  "owner_role": "Dispatch coordinator",
+  "business_function": "Scheduling deliveries",
+  "data_held": "Delivery schedules and route notes",
+  "criticality": "medium",
+  "org_name": "Example Dispatch Cooperative"
+}

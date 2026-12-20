@@ -1,0 +1,28 @@
+[
+  {
+    "Offset": "0x3000",
+    "Proto": "TCPv4",
+    "LocalAddr": "10.10.10.11",
+    "LocalPort": 50505,
+    "ForeignAddr": "10.10.10.12",
+    "ForeignPort": 8080,
+    "State": "ESTABLISHED",
+    "PID": 1200,
+    "Owner": "powershell.exe",
+    "Created": "2026-12-13T07:03:00Z",
+    "__children": []
+  },
+  {
+    "Offset": "0x3100",
+    "Proto": "TCPv4",
+    "LocalAddr": "10.10.10.11",
+    "LocalPort": 50506,
+    "ForeignAddr": "10.10.10.13",
+    "ForeignPort": 8080,
+    "State": "CLOSED",
+    "PID": 1320,
+    "Owner": "lab-helper.exe",
+    "Created": "2026-12-13T07:03:01Z",
+    "__children": []
+  }
+]

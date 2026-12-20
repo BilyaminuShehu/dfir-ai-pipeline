@@ -1,0 +1,8 @@
+[
+  {
+    "PID": 1320,
+    "Process": "lab-helper.exe",
+    "Args": "lab-helper.exe --synthetic",
+    "__children": []
+  }
+]

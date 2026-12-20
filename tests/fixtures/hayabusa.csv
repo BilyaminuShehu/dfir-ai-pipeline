@@ -1,0 +1,2 @@
+Timestamp,RuleTitle,Level,Computer,Channel,EventID,RecordID,Details,ExtraFieldInfo,RuleID,MitreTactics,MitreTags,OtherTags,RuleFile,EvtxFile
+2026-12-13T07:06:00Z,Synthetic Windows log clear,high,LAB-WIN-01,Security,1102,8,User: labuser,,00000000-0000-0000-0000-000000000001,Defense Evasion,T1070.001,lab,lab.yml,Security.evtx

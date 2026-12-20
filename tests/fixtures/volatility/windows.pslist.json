@@ -1,0 +1,29 @@
+[
+  {
+    "PID": 1200,
+    "PPID": 704,
+    "ImageFileName": "powershell.exe",
+    "Offset(V)": "0x1000",
+    "Threads": 2,
+    "Handles": 10,
+    "SessionId": 1,
+    "Wow64": false,
+    "CreateTime": "2026-12-13T07:01:00Z",
+    "ExitTime": null,
+    "__children": [
+      {
+        "PID": 1112,
+        "PPID": 704,
+        "ImageFileName": "explorer.exe",
+        "Offset(V)": "0x4000",
+        "Threads": 4,
+        "Handles": 13,
+        "SessionId": 1,
+        "Wow64": false,
+        "CreateTime": "2026-12-13T07:00:00Z",
+        "ExitTime": null,
+        "__children": []
+      }
+    ]
+  }
+]

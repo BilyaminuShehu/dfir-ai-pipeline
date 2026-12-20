@@ -1,0 +1,45 @@
+{
+  "client_id": "C.0000000000000001",
+  "session_id": "F.LAB01",
+  "request": {
+    "creator": "labuser",
+    "client_id": "C.0000000000000001",
+    "flow_id": "F.LAB01",
+    "artifacts": [
+      "Windows.System.Pslist",
+      "Windows.System.Services",
+      "Windows.Sys.StartupItems",
+      "Windows.Network.Netstat",
+      "Windows.System.TaskScheduler/Analysis",
+      "Windows.EventLogs.EvtxHunter",
+      "Windows.Detection.Yara.Process"
+    ],
+    "specs": [
+      {
+        "artifact": "Windows.EventLogs.EvtxHunter",
+        "parameters": {
+          "env": []
+        }
+      }
+    ],
+    "max_upload_bytes": 0
+  },
+  "create_time": 1797148800000000,
+  "start_time": 1797148800000000,
+  "active_time": 1797149880000000,
+  "total_collected_rows": 9,
+  "total_logs": 1,
+  "total_requests": 7,
+  "execution_duration": 1080000000,
+  "state": "FINISHED",
+  "artifacts_with_results": [
+    "Windows.System.Pslist",
+    "Windows.System.Services",
+    "Windows.Sys.StartupItems",
+    "Windows.Network.Netstat",
+    "Windows.System.TaskScheduler/Analysis",
+    "Windows.EventLogs.EvtxHunter",
+    "Windows.Detection.Yara.Process"
+  ],
+  "query_stats": []
+}

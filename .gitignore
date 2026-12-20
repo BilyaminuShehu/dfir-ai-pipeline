@@ -1,0 +1,40 @@
+# Evidence and collections: never commit
+/.scratch/
+evidence/
+collections/
+reports/out/
+*.evtx
+*.zip
+*.mem
+*.vmem
+*.vmss
+*.vmsn
+*.raw
+*.dmp
+*.aff4
+*.pcap
+*.pcapng
+
+# Velociraptor configs hold private keys and certificates
+*.config.yaml
+api_client*.yaml
+api.config*
+
+# pfSense backups can hold secrets
+config-pfSense*.xml
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Tool binaries
+bin/

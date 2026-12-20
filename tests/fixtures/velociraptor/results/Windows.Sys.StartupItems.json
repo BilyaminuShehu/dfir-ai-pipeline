@@ -1,0 +1,2 @@
+{"Name":"Lab Updater","OSPath":"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run","Details":"C:\\Users\\labuser\\AppData\\Local\\Lab\\updater.exe","Enabled":true,"Upload":null}
+{"Name":"RESTORE_LAB.txt","OSPath":"C:\\Users\\labuser\\Desktop\\RESTORE_LAB.txt","Details":"Synthetic marker","Enabled":true,"Upload":null}

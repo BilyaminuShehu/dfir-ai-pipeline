@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forensic Triage</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <p class="wordmark">Forensic Triage</p>
+    <nav aria-label="Primary" hidden>
+      <a href="#new">New analysis</a>
+      <a href="#reports">Reports</a>
+      <a href="#settings">Settings</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="new" class="view" hidden>
+      <h1 tabindex="-1">New analysis</h1>
+      <p class="intro">Add exported evidence files from a computer to build a triage report. Everything stays on this machine unless you turn on VirusTotal checks.</p>
+      <form id="analysis">
+        <section class="group">
+          <h2>Evidence files</h2>
+          <section id="drop" class="drop" aria-label="ZIP evidence">
+            <p id="drop-prompt">Drop one or more ZIP evidence files here</p>
+            <button type="button" data-browse="zip">Browse for ZIP files</button>
+            <input id="pick-zip" type="file" accept=".zip,application/zip" multiple hidden>
+            <p class="help">Accepts Velociraptor ZIP exports. You can add several files.</p>
+          </section>
+          <p id="file-error" class="error" hidden></p>
+          <ul id="files-zip" class="files" aria-label="ZIP evidence files"></ul>
+        </section>
+        <details>
+          <summary>Add results from other tools</summary>
+          <div class="disclosure">
+            <p class="help">Optional. Add exports you have already run so they appear in the same report.</p>
+            <div class="slot">
+              <div class="row"><div><h3 id="hayabusa-label">Hayabusa results</h3><p class="help">CSV file</p></div>
+                <button type="button" data-browse="hayabusa" aria-describedby="hayabusa-label">Choose file</button></div>
+              <input id="pick-hayabusa" type="file" accept=".csv" hidden>
+              <ul id="files-hayabusa" class="files" aria-labelledby="hayabusa-label"></ul>
+            </div>
+            <div class="slot">
+              <div class="row"><div><h3 id="chainsaw-label">Chainsaw results</h3><p class="help">JSON file</p></div>
+                <button type="button" data-browse="chainsaw" aria-describedby="chainsaw-label">Choose file</button></div>
+              <input id="pick-chainsaw" type="file" accept=".json" hidden>
+              <ul id="files-chainsaw" class="files" aria-labelledby="chainsaw-label"></ul>
+            </div>
+            <div class="slot">
+              <div class="row"><div><h3 id="yara-label">YARA matches</h3><p class="help">JSONL file or ZIP export</p></div>
+                <button type="button" data-browse="yara" aria-describedby="yara-label">Choose file</button></div>
+              <input id="pick-yara" type="file" accept=".jsonl,.zip" hidden>
+              <ul id="files-yara" class="files" aria-labelledby="yara-label"></ul>
+            </div>
+            <div class="slot">
+              <div class="row"><div><h3 id="volatility-label">Volatility output</h3><p class="help">JSON files named like <code>windows.pslist.json</code></p></div>
+                <button type="button" data-browse="volatility" aria-describedby="volatility-label">Choose files</button></div>
+              <input id="pick-volatility" type="file" accept=".json" multiple hidden>
+              <ul id="files-volatility" class="files" aria-labelledby="volatility-label"></ul>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>About this computer (optional)</summary>
+          <div class="disclosure fields">
+            <p class="help">These details appear in your report. They are not sent to the AI or VirusTotal.</p>
+            <label>Report title<input name="title" maxlength="200" placeholder="e.g. Reception PC triage"></label>
+            <label>Organisation<input name="org_name" maxlength="200" placeholder="e.g. Northside Clinic"></label>
+            <label>Computer name<input name="machine_label" maxlength="200" placeholder="e.g. DESKTOP-49K2"></label>
+            <label>Who uses it<input name="owner_role" maxlength="200" placeholder="e.g. Front desk staff"></label>
+            <label>What it is used for<input name="business_function" maxlength="200" placeholder="e.g. Booking appointments and email"></label>
+            <label>What data it holds<input name="data_held" maxlength="200" placeholder="e.g. Patient contact details and invoices"></label>
+            <fieldset aria-describedby="priority-help">
+              <legend>How important it is</legend>
+              <div class="actions">
+                <label class="choice"><input type="radio" name="criticality" value="low"> Low</label>
+                <label class="choice"><input type="radio" name="criticality" value="medium"> Medium</label>
+                <label class="choice"><input type="radio" name="criticality" value="high"> High</label>
+                <label class="choice"><input type="radio" name="criticality" value="critical"> Critical</label>
+              </div>
+              <p id="priority-help" class="help">Shown in the report. It does not change the findings.</p>
+            </fieldset>
+          </div>
+        </details>
+        <fieldset class="group scope">
+          <legend>Incident time window (optional)</legend>
+          <p class="help">Enter both times in UTC. Activity outside this period stays in a collapsed section of the report.</p>
+          <div class="window-fields fields">
+            <label>Incident window start (UTC)<input id="window-start" placeholder="2026-04-12 08:00:00" maxlength="40" aria-describedby="window-error"></label>
+            <label>Incident window end (UTC)<input id="window-end" placeholder="2026-04-12 10:15:00" maxlength="40" aria-describedby="window-error"></label>
+          </div>
+          <p id="window-error" class="error" role="alert" hidden></p>
+          <button type="button" id="clear-window" class="quiet" hidden>Clear window</button>
+        </fieldset>
+        <fieldset class="group scope">
+          <legend>Expected activity list (known-good, optional)</legend>
+          <p class="help" id="known-good-label">Choose a UTF-8 .txt file up to 64 KB with at most 500 entries. Matching findings move to a collapsed section that shows which entry matched.</p>
+          <button type="button" data-browse="known-good" aria-describedby="known-good-label">Choose known-good file</button>
+          <input id="pick-known-good" type="file" accept=".txt" hidden>
+          <ul id="files-known-good" class="files" aria-labelledby="known-good-label"></ul>
+          <p id="known-good-error" role="alert" class="error" hidden></p>
+          <details><summary>Show expected file format</summary>
+            <p>Use the exact rule title, text of at least four characters, or both. Text matches ignore case. Blank lines and comments are ignored.</p>
+            <pre># Approved scheduled backups
+rule: Scheduled backup
+contains: BackupAgent
+rule: New or suspicious scheduled task | contains: BackupAgent</pre>
+          </details>
+        </fieldset>
+        <section class="group services" aria-label="Optional checks">
+          <label class="choice"><input id="use-ai" type="checkbox" aria-describedby="ai-help ai-unavailable" disabled> Write AI notes</label>
+          <p id="ai-help" class="help">A local AI model runs on this computer. Nothing leaves it. Uses the graphics card.</p>
+          <p id="ai-unavailable" class="warning" hidden></p>
+          <label class="choice"><input id="use-vt" type="checkbox" aria-describedby="vt-help vt-unavailable" disabled> Check files with VirusTotal</label>
+          <p id="vt-help" class="help">Only file fingerprints are sent, never files. Free limit of 4 checks a minute, so it can take about 12 minutes.</p>
+          <p id="vt-unavailable" class="warning" hidden></p>
+        </section>
+        <section class="group">
+          <button id="analyse" class="primary" aria-describedby="analyse-hint" disabled>Analyse</button>
+          <p id="analyse-hint" class="help">Add at least one ZIP evidence file to start.</p>
+          <p id="analysis-error" class="error" hidden></p>
+          <div class="sample">
+            <button id="sample" type="button" class="quiet">Try it with sample evidence</button>
+            <p class="help">Runs a small built-in sample case so you can see a finished report.</p>
+          </div>
+        </section>
+      </form>
+    </section>
+    <section id="running" class="view" hidden>
+      <div class="row"><h1 tabindex="-1">Analysing evidence</h1><p id="elapsed" class="mono"></p></div>
+      <p id="running-help" class="intro">You can switch tabs or close and reopen this page. Your job will keep running here.</p>
+      <ol id="steps" class="steps"></ol>
+      <ul id="upload-progress" class="files" aria-label="Files being uploaded"></ul>
+      <div id="cancel-job" class="group"></div>
+    </section>
+    <section id="finished" class="view" hidden>
+      <h1 tabindex="-1">Report ready</h1>
+      <p id="totals" class="counts mono"></p>
+      <p id="vt-result"></p>
+      <p id="ai-result"></p>
+      <div class="actions group">
+        <a id="open-report" class="button primary" target="_blank" rel="noopener noreferrer">Open report</a>
+        <button type="button" data-reset>Start another analysis</button>
+      </div>
+    </section>
+    <section id="failed" class="view" hidden>
+      <h1 tabindex="-1">Analysis failed</h1>
+      <p id="job-error" class="error"></p>
+      <p>Check that the ZIP opens on your computer without a password, then add it again.</p>
+      <button class="primary" type="button" data-reset>Start again</button>
+    </section>
+    <section id="cancelled" class="view" hidden>
+      <h1 tabindex="-1">Analysis cancelled</h1>
+      <p>You stopped this job. Temporary files from this run were removed.</p>
+      <button class="primary" type="button" data-reset>Start again</button>
+    </section>
+    <section id="reports" class="view" hidden>
+      <h1 tabindex="-1">Reports</h1>
+      <p class="intro">Reports saved on this computer. Opening a report loads it in a new tab.</p>
+      <p id="reports-error" class="error" hidden></p>
+      <div id="reports-list" class="group"></div>
+    </section>
+    <section id="settings" class="view" hidden>
+      <h1 tabindex="-1">Settings</h1>
+      <p class="intro">Manage optional VirusTotal checks, local AI status, and storage on this computer.</p>
+      <section class="group">
+        <h2>VirusTotal key</h2>
+        <p>Used only when you turn on “Check files with VirusTotal”. Only file hashes are sent.</p>
+        <div id="key-settings"></div>
+      </section>
+      <section class="group">
+        <h2>Local AI</h2>
+        <p>Model name <code id="model-name"></code></p>
+        <p id="ai-status"></p>
+        <button id="check-ai" type="button">Check again</button>
+      </section>
+      <section class="group">
+        <h2>Report storage</h2>
+        <p>Saved reports folder</p>
+        <p id="reports-folder" class="mono wrap"></p>
+      </section>
+      <section class="group">
+        <h2>App control</h2>
+        <p>Stops the local web server running on 127.0.0.1.</p>
+        <div id="stop-app"></div>
+      </section>
+      <p id="settings-error" class="error" hidden></p>
+    </section>
+    <section id="missing" class="view" hidden>
+      <h1 tabindex="-1">This page needs the start link</h1>
+      <p>For your safety, this app only opens from the private link created when you start it. That stops other websites or programs on your computer from reading your evidence.</p>
+      <p>Look in the terminal window where you started the app, copy the full http://127.0.0.1 link, and open it here.</p>
+    </section>
+    <section id="offline" class="view" hidden>
+      <h1 tabindex="-1">App has stopped or lost connection</h1>
+      <p>This page cannot reach the local triage server on your computer. This happens if the black app window was closed. Any analysis that was running has stopped.</p>
+      <p>To use the app again, start it from your terminal or launcher and open the new link it prints.</p>
+      <button id="reconnect" type="button" class="primary">Check connection again</button>
+    </section>
+  </main>
+  <div id="polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="assertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>

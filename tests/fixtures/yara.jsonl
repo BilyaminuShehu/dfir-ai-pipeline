@@ -1,0 +1,1 @@
+{"Rule":"LAB_Synthetic_File_Marker","Tags":["lab"],"Meta":{"severity":"low"},"OSPath":"C:\\Users\\labuser\\Documents\\lab-marker.txt","YaraString":"LAB_MARKER","HitOffset":0,"HitContext":"Synthetic marker only","SHA256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}

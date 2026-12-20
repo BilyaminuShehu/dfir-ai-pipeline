@@ -1,0 +1,9 @@
+[
+  {
+    "client_id": "C.0000000000000001",
+    "flow_id": "F.LAB01",
+    "artifacts": [
+      "Windows.System.Pslist"
+    ]
+  }
+]

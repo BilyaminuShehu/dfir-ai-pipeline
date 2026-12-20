@@ -1,0 +1,1 @@
+{"Pid":1200,"Name":"powershell.exe","Family":"IPv4","Type":"TCP","Status":"ESTABLISHED","Laddr.IP":"10.10.10.11","Laddr.Port":50505,"Raddr.IP":"10.10.10.12","Raddr.Port":8080,"Timestamp":"2026-12-13T07:03:05Z"}

@@ -1,0 +1,16 @@
+[
+  {
+    "PID": 1320,
+    "Process": "lab-helper.exe",
+    "Start VPN": "0x8000",
+    "End VPN": "0x8fff",
+    "Tag": "VadS",
+    "Protection": "PAGE_EXECUTE_READWRITE",
+    "CommitCharge": 1,
+    "PrivateMemory": 1,
+    "Hexdump": "4d 5a 00 00  MZ..",
+    "Disasm": "",
+    "Notes": "MZ header",
+    "__children": []
+  }
+]

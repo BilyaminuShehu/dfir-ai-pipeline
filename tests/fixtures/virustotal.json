@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "status": "complete",
+  "results": [
+    {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "checked",
+      "malicious": 6,
+      "products": 62,
+      "first_analysis": 1796860800,
+      "last_analysis": 1797120000,
+      "first_seen": null
+    },
+    {
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "status": "checked",
+      "malicious": 0,
+      "products": 62,
+      "first_analysis": null,
+      "last_analysis": 1797120000,
+      "first_seen": 1796860800
+    },
+    {
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "status": "not_known"
+    }
+  ]
+}

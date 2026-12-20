@@ -1,0 +1,1 @@
+{"Rule":"LAB_Synthetic_Memory_Marker","Tags":["lab"],"Meta":{"severity":"medium"},"Pid":1200,"ProcessName":"powershell.exe","ExePath":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -NoProfile","YaraString":"LAB_MARKER","HitOffset":32,"HitContext":"Synthetic marker only"}

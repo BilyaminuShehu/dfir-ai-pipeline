@@ -1,0 +1,20 @@
+{
+  "client_id": "C.0000000000000001",
+  "hostname": "LAB-WIN-01",
+  "fqdn": "LAB-WIN-01",
+  "system": "windows",
+  "release": "Windows Lab",
+  "architecture": "amd64",
+  "ip_address": "10.10.10.11",
+  "ping": 1797149880000000,
+  "client_version": "0.74.5",
+  "client_name": "velociraptor",
+  "first_seen_at": 1797148800000000,
+  "build_time": "2026-12-13T06:40:00Z",
+  "mac_addresses": [
+    "02:00:00:00:00:01"
+  ],
+  "last_interrogate_flow_id": "F.LAB0",
+  "last_interrogate_artifact_name": "Generic.Client.Info",
+  "last_event_table_version": 1
+}
