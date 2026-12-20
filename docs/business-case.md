@@ -35,6 +35,29 @@ These numbers come from the ransomware exercise described below.
 The build time covers the report only. Collecting the evidence and running the
 forensic tools took much longer, and an analyst still has to review the result.
 
+## How it speeds up an investigation
+
+Much of the first pass is repetitive: opening each tool's output, matching
+times, removing repeats and writing it up. The tool does that part, so the
+analyst can start with the questions that need judgement.
+
+| Step | By hand | With this tool |
+|---|---|---|
+| Bring the results together | Open each export separately and learn its format | Add the files once and get one report |
+| Deal with repeated alerts | Read or filter a long list | 402 findings become 35 groups, with 21 inside the incident window to review first |
+| Build a timeline | Convert times to UTC and sort events from several tools | Built automatically, in UTC |
+| Compare memory with the live system | Check two process lists against each other | Differences are flagged for review |
+| Check a claim | Search the original files for the record | Follow the link to the evidence |
+| Brief a manager | Write a separate plain-language summary | A first draft is in the report |
+
+In the ransomware exercise, reading the evidence and building the report took
+about 3 seconds. That excludes collection, Hayabusa and Volatility processing,
+the optional AI and VirusTotal steps, and the analyst's review. I have not timed
+the same case done by hand, so I do not claim a number of hours saved.
+
+In a real incident, a quicker first picture can help a team decide sooner
+whether to isolate a computer, protect backups or bring in more help.
+
 ## Why the scenario is realistic
 
 The exercise follows the order of work in a real investigation: prepare, detect,

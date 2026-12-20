@@ -21,6 +21,13 @@ what happened, in what order, how sure we are, and what to tell the business.
 This tool does that first pass. The analyst stays in charge, and every claim can
 be checked against its source.
 
+**How it speeds things up.** In the lab case, it read the evidence and built the
+report in about 3 seconds, and reduced 402 findings to 21 groups to review first.
+It also does the repetitive work of merging tool outputs, lining up UTC times and
+drafting the manager's summary. Collection, forensic tool processing and analyst
+review still take their own time.
+[See the step-by-step comparison](docs/business-case.md#how-it-speeds-up-an-investigation).
+
 The [business case](docs/business-case.md) explains the problem it solves, why the
 scenario is realistic, and what differs from a real incident. It includes
 screenshots from the lab machines.
